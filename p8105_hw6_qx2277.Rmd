@@ -210,3 +210,52 @@ birthweight_df |>
   theme_minimal()
 ```
 The residuals are generally scattered around zero, particularly in the region where most fitted birthweights range from 2000 to 4000 grams. However, the smooth curve shows a noticeable nonlinear pattern at lower fitted values, indicating that the model tends to underestimate birthweight in this region. Some large residuals and differences in residual variability are also observed, suggesting potential violations of the linearity and constant variance assumptions. Overall, the proposed model provides a reasonable fit for most observations but may be less reliable at predicting extremely low birthweights.
+
+```{r}
+set.seed(1)
+
+cv_df =
+  crossv_mc(
+    birthweight_df,
+    n = 100,
+    test = 0.2
+  )
+
+cv_df
+```
+```{r}
+cv_df =
+  cv_df |>
+  mutate(
+    proposed_mod = map(
+      train,
+      \(df) lm(
+        bwt ~ bhead + blength + babysex + gaweeks +
+          ppbmi + wtgain + smoken,
+        data = df
+      )
+    ),
+    main_effects_mod = map(
+      train,
+      \(df) lm(bwt ~ blength + gaweeks, data = df)
+    ),
+    interaction_mod = map(
+      train,
+      \(df) lm(bwt ~ bhead * blength * babysex, data = df)
+    )
+  ) |>
+  mutate(
+    rmse_proposed = map2_dbl(
+      proposed_mod, test,
+      \(mod, df) rmse(model = mod, data = df)
+    ),
+    rmse_main_effects = map2_dbl(
+      main_effects_mod, test,
+      \(mod, df) rmse(model = mod, data = df)
+    ),
+    rmse_interaction = map2_dbl(
+      interaction_mod, test,
+      \(mod, df) rmse(model = mod, data = df)
+    )
+  )
+```
