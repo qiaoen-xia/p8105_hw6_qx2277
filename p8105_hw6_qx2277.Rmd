@@ -1,0 +1,7 @@
+---
+title: "P8105_hw6_qx2277"
+author: "Qiaoen Xia"
+date: "`r Sys.Date()`"
+output: github_document
+---
+
