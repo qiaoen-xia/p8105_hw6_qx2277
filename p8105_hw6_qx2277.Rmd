@@ -149,6 +149,7 @@ birthweight_df =
 
 birthweight_df
 ```
+The birthweight dataset is imported and cleaned for regression analysis. Categorical variables, including infant sex, parental race, and the presence of malformations, are converted to factors with meaningful labels.
 ```{r}
 birthweight_df |>
   summarize(
@@ -259,6 +260,7 @@ cv_df =
     )
   )
 ```
+
 ```{r}
 cv_results =
   cv_df |>
