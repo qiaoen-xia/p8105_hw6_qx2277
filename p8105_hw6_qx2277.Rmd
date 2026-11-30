@@ -6,8 +6,11 @@ output: github_document
 ---
 ```{r}
 library(tidyverse)
+library(modelr)
+```
+Q2
+```{r}
 library(p8105.datasets)
-
 set.seed(1)
 ```
 ```{r}
@@ -107,3 +110,42 @@ bootstrap_ci |>
 ```
 The r.squared	95% bootstrap confidence interval is (0.8942, 0.9277), suggesting that the model explains a large and relatively stable proportion of the variation in maximum temperature.
 The beta_ratio 95% bootstrap confidence interval is (-5616.4447, 4586.9229), indicating substantial uncertainty in the coefficient ratio.
+
+
+
+Q3
+```{r}
+birthweight_df =
+  read_csv("data/birthweight.csv") |>
+  janitor::clean_names() |>
+  mutate(
+    babysex = factor(
+      babysex,
+      levels = c(1, 2),
+      labels = c("Male", "Female")
+    ),
+    frace = factor(
+      frace,
+      levels = c(1, 2, 3, 4, 8, 9),
+      labels = c(
+        "White", "Black", "Asian",
+        "Puerto Rican", "Other", "Unknown"
+      )
+    ),
+    mrace = factor(
+      mrace,
+      levels = c(1, 2, 3, 4, 8),
+      labels = c(
+        "White", "Black", "Asian",
+        "Puerto Rican", "Other"
+      )
+    ),
+    malform = factor(
+      malform,
+      levels = c(0, 1),
+      labels = c("Absent", "Present")
+    )
+  )
+
+birthweight_df
+```
