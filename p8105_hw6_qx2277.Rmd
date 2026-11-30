@@ -34,3 +34,19 @@ bootstrap_results =
 
 bootstrap_results
 ```
+```{r}
+bootstrap_estimates =
+  bootstrap_results |>
+  unnest(results) |>
+  filter(term != "(Intercept)") |>
+  select(.id, term, estimate, model_summary) |>
+  pivot_wider(
+    names_from = term,
+    values_from = estimate
+  ) |>
+  unnest(model_summary) |>
+  mutate(beta_ratio = tmin / prcp) |>
+  select(.id, r.squared, beta_ratio)
+
+bootstrap_estimates
+```
