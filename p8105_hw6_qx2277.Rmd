@@ -323,3 +323,4 @@ cv_results |>
     )
   )
 ```
+Based on 100 Monte Carlo cross-validation iterations, the proposed model achieves the lowest mean RMSE (282.72 grams), followed by the interaction model (288.60 grams) and the main-effects model (332.23 grams). The proposed model also has the lowest standard deviation of RMSE (8.51 grams), indicating more consistent predictive performance across different training and testing splits.
