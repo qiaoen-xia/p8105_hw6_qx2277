@@ -186,3 +186,27 @@ proposed_mod |>
   broom::tidy() |>
   knitr::kable(digits = 3)
 ```
+```{r}
+birthweight_df |>
+  add_predictions(proposed_mod) |>
+  add_residuals(proposed_mod) |>
+  ggplot(aes(x = pred, y = resid)) +
+  geom_point(alpha = 0.3, color = "steelblue") +
+  geom_hline(
+    yintercept = 0,
+    color = "red",
+    linetype = "dashed"
+  ) +
+  geom_smooth(
+    method = "loess",
+    se = FALSE,
+    color = "black"
+  ) +
+  labs(
+    title = "Residuals vs. Fitted Values",
+    x = "Fitted Birthweight (grams)",
+    y = "Residuals (grams)"
+  ) +
+  theme_minimal()
+```
+The residuals are generally scattered around zero, particularly in the region where most fitted birthweights range from 2000 to 4000 grams. However, the smooth curve shows a noticeable nonlinear pattern at lower fitted values, indicating that the model tends to underestimate birthweight in this region. Some large residuals and differences in residual variability are also observed, suggesting potential violations of the linearity and constant variance assumptions. Overall, the proposed model provides a reasonable fit for most observations but may be less reliable at predicting extremely low birthweights.
