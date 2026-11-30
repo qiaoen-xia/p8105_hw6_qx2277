@@ -50,3 +50,14 @@ bootstrap_estimates =
 
 bootstrap_estimates
 ```
+```{r}
+bootstrap_estimates |>
+  ggplot(aes(x = r.squared)) +
+  geom_density(fill = "steelblue", alpha = 0.5) +
+  labs(
+    title = "Bootstrap Distribution of R-squared",
+    x = expression(hat(R)^2),
+    y = "Density"
+  ) +
+  theme_minimal()
+```
