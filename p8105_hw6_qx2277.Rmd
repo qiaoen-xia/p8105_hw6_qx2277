@@ -61,3 +61,35 @@ bootstrap_estimates |>
   ) +
   theme_minimal()
 ```
+The bootstrap distribution of the estimated R-squared is unimodal and approximately bell-shaped, with a slight left skew. The distribution is centered around 0.913 and exhibits relatively little variability. This suggests that the model consistently explains approximately 91% of the variation in maximum temperature across bootstrap samples.
+```{r}
+bootstrap_estimates |>
+  ggplot(aes(x = beta_ratio)) +
+  geom_density(fill = "steelblue", alpha = 0.5) +
+  labs(
+    title = "Bootstrap Distribution of the Coefficient Ratio",
+    x = expression(hat(beta)[1] / hat(beta)[2]),
+    y = "Density"
+  ) +
+  theme_minimal()
+```
+```{r}
+bootstrap_ci =
+  bootstrap_estimates |>
+  pivot_longer(
+    cols = c(r.squared, beta_ratio),
+    names_to = "statistic",
+    values_to = "estimate"
+  ) |>
+  group_by(statistic) |>
+  summarize(
+    ci_lower = quantile(estimate, 0.025),
+    ci_upper = quantile(estimate, 0.975)
+  )
+
+bootstrap_ci |>
+  knitr::kable(
+    digits = 4,
+    col.names = c("Statistic", "Lower 95% CI", "Upper 95% CI")
+  )
+```
