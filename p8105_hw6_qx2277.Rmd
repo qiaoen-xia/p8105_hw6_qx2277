@@ -21,3 +21,16 @@ central_park_df =
 
 central_park_df
 ```
+```{r}
+bootstrap_results =
+  central_park_df |>
+  modelr::bootstrap(n = 5000) |>
+  mutate(
+    models = map(strap, \(df) lm(tmax ~ tmin + prcp, data = df)),
+    results = map(models, broom::tidy),
+    model_summary = map(models, broom::glance)
+  ) |>
+  select(-strap, -models)
+
+bootstrap_results
+```
