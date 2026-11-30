@@ -65,14 +65,26 @@ The bootstrap distribution of the estimated R-squared is unimodal and approximat
 ```{r}
 bootstrap_estimates |>
   ggplot(aes(x = beta_ratio)) +
-  geom_density(fill = "steelblue", alpha = 0.5) +
+  geom_histogram(
+    binwidth = 200,
+    fill = "steelblue",
+    color = "white"
+  ) +
+  coord_cartesian(
+    xlim = quantile(
+      bootstrap_estimates$beta_ratio,
+      probs = c(0.025, 0.975)
+    )
+  ) +
   labs(
     title = "Bootstrap Distribution of the Coefficient Ratio",
+    subtitle = "Central 95% of bootstrap estimates",
     x = expression(hat(beta)[1] / hat(beta)[2]),
-    y = "Density"
+    y = "Count"
   ) +
   theme_minimal()
 ```
+Due to the presence of extreme values, plotting the full range of the bootstrap estimates makes it difficult to visualize the main features of the distribution. Therefore, the histogram displays only the central 95% of the bootstrap estimates.The bootstrap distribution of the coefficient ratio is highly asymmetric and non-normal. Most estimates are negative and concentrated between -1000 and 0, with long tails extending in both directions. The extreme values likely arise because the estimated precipitation coefficient approaches zero in some bootstrap samples.
 ```{r}
 bootstrap_ci =
   bootstrap_estimates |>
@@ -93,3 +105,5 @@ bootstrap_ci |>
     col.names = c("Statistic", "Lower 95% CI", "Upper 95% CI")
   )
 ```
+The r.squared	95% bootstrap confidence interval is (0.8942, 0.9277), suggesting that the model explains a large and relatively stable proportion of the variation in maximum temperature.
+The beta_ratio 95% bootstrap confidence interval is (-5616.4447, 4586.9229), indicating substantial uncertainty in the coefficient ratio.
