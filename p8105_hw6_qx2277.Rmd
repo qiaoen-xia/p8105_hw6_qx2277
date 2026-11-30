@@ -171,3 +171,18 @@ birthweight_df |>
   knitr::kable()
 ```
 After cleaning the dataset and converting categorical variables to factors, all 20 variables are checked for missing values. No missing values are identified in any variable. Therefore, all observations are retained for the subsequent regression analysis.
+
+model description:
+A hypothesis-driven approach is used to construct the proposed regression model. Birthweight is expected to be associated with infant characteristics, gestational development, and maternal characteristics. Therefore, head circumference, length at birth, infant sex, gestational age, maternal pre-pregnancy BMI, maternal weight gain, and smoking during pregnancy are included as predictors. Highly related maternal weight measurements are not included simultaneously to reduce potential multicollinearity.
+```{r}
+proposed_mod =
+  lm(
+    bwt ~ bhead + blength + babysex + gaweeks +
+      ppbmi + wtgain + smoken,
+    data = birthweight_df
+  )
+
+proposed_mod |>
+  broom::tidy() |>
+  knitr::kable(digits = 3)
+```
