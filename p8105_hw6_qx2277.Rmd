@@ -4,4 +4,20 @@ author: "Qiaoen Xia"
 date: "`r Sys.Date()`"
 output: github_document
 ---
+```{r}
+library(tidyverse)
+library(p8105.datasets)
 
+set.seed(1)
+```
+```{r}
+data("weather_df")
+
+central_park_df =
+  weather_df |>
+  filter(name == "CentralPark_NY") |>
+  select(tmax, tmin, prcp) |>
+  drop_na()
+
+central_park_df
+```
