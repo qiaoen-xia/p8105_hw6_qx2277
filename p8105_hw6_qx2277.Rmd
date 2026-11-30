@@ -259,3 +259,67 @@ cv_df =
     )
   )
 ```
+```{r}
+cv_results =
+  cv_df |>
+  select(starts_with("rmse")) |>
+  pivot_longer(
+    everything(),
+    names_to = "model",
+    values_to = "rmse",
+    names_prefix = "rmse_"
+  ) |>
+  mutate(
+    model = factor(
+      model,
+      levels = c(
+        "proposed", "main_effects", "interaction"
+      ),
+      labels = c(
+        "Proposed model",
+        "Main-effects model",
+        "Interaction model"
+      )
+    )
+  )
+
+cv_results
+```
+```{r}
+cv_results |>
+  ggplot(aes(x = model, y = rmse, fill = model)) +
+  geom_violin(alpha = 0.5) +
+  geom_boxplot(
+    width = 0.1,
+    outlier.shape = NA
+  ) +
+  labs(
+    title = "Cross-Validated Prediction Error by Model",
+    subtitle = "100 Monte Carlo cross-validation iterations",
+    x = "Regression Model",
+    y = "RMSE (grams)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+The proposed model has the lowest cross-validated RMSE, followed closely by the interaction model, while the main-effects model has substantially higher prediction errors. Although the RMSE distributions of the proposed and interaction models overlap considerably, the proposed model generally provides better out-of-sample predictive performance. This may be attributable to the inclusion of additional predictors related to gestational development and maternal characteristics. The main-effects model performs the worst, suggesting that birth length and gestational age alone may not capture sufficient information to accurately predict birthweight.
+```{r}
+cv_results |>
+  group_by(model) |>
+  summarize(
+    mean_rmse = mean(rmse),
+    median_rmse = median(rmse),
+    sd_rmse = sd(rmse),
+    .groups = "drop"
+  ) |>
+  arrange(mean_rmse) |>
+  knitr::kable(
+    digits = 2,
+    col.names = c(
+      "Model",
+      "Mean RMSE",
+      "Median RMSE",
+      "SD of RMSE"
+    )
+  )
+```
